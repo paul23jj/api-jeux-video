@@ -1,4 +1,4 @@
-import { findAllGames, findGameById, deleteGame, createGame } from '../repositories/game.repository.js';
+import { findAllGames, findGameById, deleteGame, createGame, updateGame } from '../repositories/game.repository.js';
 import { Game, CreateGameInput } from '../models/game.model.js';
 
 export class HttpError extends Error {
@@ -96,4 +96,14 @@ function validateGameInput(body: unknown): CreateGameInput {
 export function addGame(body: unknown): Game {
     const input = validateGameInput(body);
     return createGame(input)
+}
+
+export function updateGameById(rawId: string, body: unknown): Game {
+    const id = parseId(rawId);
+    const input = validateGameInput(body);
+    const game = updateGame(id, input);
+    if(!game) {
+        throw new HttpError(404, 'Jeu introuvable')
+    }
+    return game
 }
