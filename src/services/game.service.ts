@@ -1,4 +1,4 @@
-import { findAllGames, findGameById } from '../repositories/game.repository.js';
+import { findAllGames, findGameById, deleteGame } from '../repositories/game.repository.js';
 import { Game } from '../models/game.model.js';
 
 export class HttpError extends Error {
@@ -30,4 +30,12 @@ export function getGameById(rawId: string): Game {
         throw new HttpError(404, 'Jeu introuvable')
     }
     return game;
+}
+
+export function deleteGameById(rawId: string): void {
+    const id = parseId(rawId);
+    const deleted = deleteGame(id);
+    if(!deleted) {
+        throw new HttpError(404, 'Jeu introuvable')
+    }
 }
