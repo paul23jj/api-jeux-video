@@ -1,0 +1,32 @@
+meta {
+  name: Ajouter un jeu sans titre
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/games
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "",
+    "editor": "Bandai Namco",
+    "releaseYear": 2022,
+    "genre": "Action-RPG",
+    "rating": 9.5
+  }
+}
+
+tests {
+  test("Répond 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("Explique que le titre manque", function () {
+    expect(res.getBody().error).to.equal("Données invalides");
+    expect(res.getBody().details).to.include("Le titre est obligatoire");
+  });
+}

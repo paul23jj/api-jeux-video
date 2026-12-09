@@ -1,0 +1,21 @@
+meta {
+  name: Supprimer un jeu
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Répond 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+
+  test("N'a pas de corps", function () {
+    expect(res.getBody()).to.be.oneOf([undefined, null, ""]);
+  });
+}

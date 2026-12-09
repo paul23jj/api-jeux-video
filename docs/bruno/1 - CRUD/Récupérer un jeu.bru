@@ -1,0 +1,22 @@
+meta {
+  name: Récupérer un jeu
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Répond 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Renvoie le bon jeu", function () {
+    expect(res.getBody().id).to.equal(bru.getVar("gameId"));
+    expect(res.getBody().title).to.equal("Elden Ring");
+  });
+}

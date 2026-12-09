@@ -1,0 +1,21 @@
+meta {
+  name: Supprimer une deuxième fois le même jeu
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Répond 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("Message cohérent", function () {
+    expect(res.getBody().error).to.equal("Jeu introuvable");
+  });
+}

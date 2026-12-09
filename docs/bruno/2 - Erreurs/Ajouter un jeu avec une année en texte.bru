@@ -1,0 +1,31 @@
+meta {
+  name: Ajouter un jeu avec une année en texte
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/games
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Elden Ring",
+    "editor": "Bandai Namco",
+    "releaseYear": "2022",
+    "genre": "Action-RPG",
+    "rating": 9.5
+  }
+}
+
+tests {
+  test("Répond 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("Explique que l'année est invalide", function () {
+    expect(res.getBody().details).to.include("L'année de sortie doit être un entier entre 1950 et 2100");
+  });
+}

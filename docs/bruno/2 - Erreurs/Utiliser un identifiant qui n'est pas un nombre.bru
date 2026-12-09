@@ -1,0 +1,21 @@
+meta {
+  name: Utiliser un identifiant qui n'est pas un nombre
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/games/abc
+  body: none
+  auth: none
+}
+
+tests {
+  test("Répond 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("Message cohérent", function () {
+    expect(res.getBody().error).to.equal("Identifiant invalide");
+  });
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Vérifier que la base n'a pas changé
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/games
+  body: none
+  auth: none
+}
+
+tests {
+  test("Aucune requête invalide n'a ajouté de jeu", function () {
+    // Le jeu de test a été créé puis supprimé, et les requêtes invalides n'ont rien ajouté :
+    // on doit retrouver le même nombre de jeux qu'au tout début.
+    expect(res.getBody().length).to.equal(bru.getVar("initialCount"));
+  });
+}
